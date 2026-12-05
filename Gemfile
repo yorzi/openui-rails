@@ -30,7 +30,7 @@ group :test do
   gem "selenium-webdriver"
   # Compatibility probes only; neither is a runtime dependency of the gem.
   gem "ruby_llm", "2.1.1", require: false
-  gem "webmock", "~> 3.0", require: false
+  gem "webmock", "~> 4.0", require: false
 end
 
 # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
