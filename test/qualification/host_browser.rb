@@ -72,8 +72,8 @@ class HostQualification
     puts "#{OpenUI::Rails::VERSION}: #{assertions} public-host assertions passed (stage #{stage}, effects #{stage + 1})"
   ensure
     save_screenshot(File.join(ENV.fetch("OPENUI_BROWSER_ARTIFACTS"), "stage-#{stage}.png")) if page.driver.browser
-    Capybara.reset_sessions!
     Capybara.current_session.driver.quit
+    Capybara.reset_sessions!
   end
 end
 HostQualification.new.run
