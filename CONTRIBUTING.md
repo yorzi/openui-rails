@@ -70,7 +70,7 @@ configuration, feature guides, and API contracts in `docs/`; the root
 `CONFIGURATION.md` and `UPGRADING.md` link there. Keep contributor instructions,
 security policy, release procedures, and audit evidence in the repository.
 
-Use [ROADMAP.md](ROADMAP.md) for proposed work toward 1.0. Record delivered
+Use [ROADMAP.md](https://github.com/yorzi/openui-rails/blob/main/ROADMAP.md) for proposed work toward 1.0. Record delivered
 changes in [CHANGELOG.md](CHANGELOG.md). A planned API is not a supported API.
 Update the relevant guide with each public API change and add migration steps
 when existing applications need changes.
