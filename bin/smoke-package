@@ -36,6 +36,14 @@ end
 Dir.mktmpdir("openui-package-smoke") do |directory|
   extracted = File.join(directory, "artifact")
   package.extract_files(extracted)
+  # Links in packaged Markdown must resolve for readers of the installed gem.
+  broken = Dir.glob("**/*.md", base: extracted).flat_map do |markdown|
+    File.read(File.join(extracted, markdown), encoding: "UTF-8").scan(/\]\(([^)\s#]+)/).flatten
+      .reject { |href| href.match?(/\A[a-z][a-z0-9+.-]*:/i) }
+      .reject { |href| File.exist?(File.expand_path(href, File.join(extracted, File.dirname(markdown)))) }
+      .map { |href| "#{markdown} -> #{href}" }
+  end
+  abort "Packaged Markdown links to missing files:\n#{broken.join("\n")}" if broken.any?
   File.write(File.join(extracted, "openui-rails.gemspec"), package.spec.to_ruby)
   host = File.join(directory, "host")
   run!("bundle", "exec", "rails", "new", host, "--minimal", "--skip-bundle", "--skip-git", directory: directory)

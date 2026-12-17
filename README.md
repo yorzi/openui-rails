@@ -12,7 +12,7 @@ or renderer.
 
 [Documentation](https://openui-rails.wangyaodi.com/) ·
 [RubyGems](https://rubygems.org/gems/openui-rails) ·
-[Roadmap](ROADMAP.md)
+[Roadmap](https://github.com/yorzi/openui-rails/blob/main/ROADMAP.md)
 
 ## What you get
 
@@ -70,12 +70,12 @@ without changing the public gem API or pinned runtime.
 See [What's New](https://openui-rails.wangyaodi.com/whats-new-in-0-9/) for the upgrade and
 [Supported API](https://openui-rails.wangyaodi.com/supported-api/) for the compatibility boundary.
 The API may change during `0.x`; see the
-[changelog](CHANGELOG.md) and the proposed [path to 1.0](ROADMAP.md).
+[changelog](CHANGELOG.md) and the proposed [path to 1.0](https://github.com/yorzi/openui-rails/blob/main/ROADMAP.md).
 The site's stable channel follows the latest release; [/next/](https://openui-rails.wangyaodi.com/next/)
 follows `main`.
 
 For repository work, use [Contributing](CONTRIBUTING.md),
-[Releasing](RELEASING.md), and the [0.9.1 release record](RELEASE_0_9_1.md).
+[Releasing](RELEASING.md), and the [0.9.1 release record](https://github.com/yorzi/openui-rails/blob/main/RELEASE_0_9_1.md).
 Run the disposable demo with `bin/demo --runtime tmp/real-runtime` after the
 runtime setup in [Development](DEVELOPMENT.md).
 Report vulnerabilities through the [security policy](SECURITY.md).
