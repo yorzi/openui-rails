@@ -40,10 +40,13 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   rescue StandardError => error
     warn "Browser screenshot unavailable: #{error.class}"
   ensure
+    # Quit Chrome before Rails resets the session. Capybara 3.40's Chrome reset
+    # clears storage for origin "*", which Chrome 158 rejects; reset skips a
+    # browser that has already quit.
     begin
-      super
-    ensure
       Capybara.current_session.driver.quit
+    ensure
+      super
     end
   end
 

@@ -68,9 +68,9 @@ ensure
     warn "Package screenshot unavailable: #{error.class}"
   ensure
     begin
-      Capybara.reset_sessions!
-    ensure
       Capybara.current_session.driver.quit
+    ensure
+      Capybara.reset_sessions!
     end
   end
 end

@@ -57,9 +57,9 @@ class ReferenceWorkflowTest < Minitest::Test
     save_screenshot(File.join(Capybara.save_path, "#{name}-#{passed? ? 'passed' : 'failed'}.png"))
   ensure
     begin
-      Capybara.reset_sessions!
-    ensure
       Capybara.current_session.driver.quit
+    ensure
+      Capybara.reset_sessions!
     end
   end
 
